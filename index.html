@@ -45,9 +45,9 @@
       background-color: var(--bg);
       background-image: radial-gradient(var(--dot) 1px, transparent 1px);
       background-size: 22px 22px;
-      /* 2026-12-07 claude - NEW: stop the hero graphic (drawing starts ~315px from the right edge) overlapping
-         the H1 (~240px incl. padding at its minimum size) on narrow screens */
-      min-width: 600px;
+      /* 2026-12-07 claude - OLD: replaced by the small-screen layout in the max-width: 600px media query below,
+         which moves the hero graphic above the H1 instead of forcing horizontal scrolling on phones */
+      /* min-width: 600px; */
     }
     /* 2026-12-07 claude - NEW: only set horizontal margin/padding so .wrap doesn't override the vertical
        spacing on main and footer (a class selector beats the element selectors) */
@@ -153,6 +153,32 @@
       gap: 0.4rem;
     }
     footer a:hover { text-decoration: underline; }
+
+    /* 2026-12-07 claude - NEW: small screens (e.g. iPhone SE/mini). The hero graphic is shrunk and pinned to the
+       top-right with the header text pushed below it so they don't overlap; spacing is tightened throughout. */
+    @media (max-width: 600px) {
+      .wrap { padding-inline: 1rem; }
+      header.hero { padding: 8.5rem 0 2.75rem; }
+      /* drawing spans viewBox y 65..165 (box starts at 15), so at 160px it sits ~40..120px from the top */
+      header.hero svg.geometry {
+        top: 0.25rem;
+        right: 0;
+        transform: none;
+        width: 160px;
+        height: 160px;
+        opacity: 0.4;
+      }
+      .tagline { font-size: 1rem; }
+      main { padding: 2.75rem 0 1rem; }
+      h2 { margin-bottom: 1rem; }
+      ul.projects { gap: 1rem; }
+      ul.projects li { gap: 0.85rem; padding: 1.1rem 1rem; }
+      ul.projects .icon { width: 42px; height: 42px; }
+      ul.projects .icon svg { width: 26px; height: 26px; }
+      ul.projects a { font-size: 1.1rem; }
+      ul.projects span { font-size: 0.95rem; }
+      footer { margin-top: 3rem; padding: 1.5rem 0 2.5rem; }
+    }
   </style>
 </head>
 <body>
