@@ -6,41 +6,207 @@
   <title>jj5@github</title>
   <!-- 2026-12-06 claude - NEW: link the favicon explicitly -->
   <link rel="icon" href="/favicon.ico" sizes="any">
+  <!-- 2026-12-07 claude - NEW: colour palette, gradient header, geometric graphics and project cards -->
+  <!-- 2026-12-07 claude - NEW: increased vertical spacing (header, headings, cards, footer) -->
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      color-scheme: light dark;
+      --bg: #fbf8f3;
+      --fg: #2b2a33;
+      --muted: #6b6878;
+      --card: #ffffff;
+      --border: #e7e1d6;
+      --accent-1: #6d28d9;
+      --accent-2: #db2777;
+      --accent-3: #f59e0b;
+      --link: #6d28d9;
+      --dot: rgba(109, 40, 217, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16151d;
+        --fg: #ecebf3;
+        --muted: #a5a2b8;
+        --card: #1f1e29;
+        --border: #2f2d3d;
+        --accent-1: #a78bfa;
+        --accent-2: #f472b6;
+        --accent-3: #fbbf24;
+        --link: #c4b5fd;
+        --dot: rgba(167, 139, 250, 0.10);
+      }
+    }
+    * { box-sizing: border-box; }
     body {
       font-family: system-ui, sans-serif;
       line-height: 1.6;
-      max-width: 40rem;
-      margin: 4rem auto;
-      padding: 0 1rem;
+      margin: 0;
+      color: var(--fg);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      /* 2026-12-07 claude - NEW: stop the hero graphic (drawing starts ~315px from the right edge) overlapping
+         the H1 (~240px incl. padding at its minimum size) on narrow screens */
+      min-width: 600px;
     }
-    h1 { margin-bottom: 0.25rem; }
-    .tagline { margin-top: 0; opacity: 0.7; }
-    ul.projects { list-style: none; padding: 0; }
-    ul.projects li { margin: 1rem 0; }
-    ul.projects a { font-size: 1.2rem; font-weight: 600; }
-    footer { margin-top: 3rem; font-size: 0.9rem; opacity: 0.7; }
+    /* 2026-12-07 claude - NEW: only set horizontal margin/padding so .wrap doesn't override the vertical
+       spacing on main and footer (a class selector beats the element selectors) */
+    .wrap { max-width: 44rem; margin-inline: auto; padding-inline: 1.25rem; }
+    /* 2026-12-07 claude - OLD:
+    .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+    */
+
+    header.hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(135deg, #6d28d9 0%, #db2777 55%, #f59e0b 100%);
+      padding: 5rem 0 4.5rem;
+    }
+    header.hero .wrap { position: relative; z-index: 1; }
+    header.hero svg.geometry {
+      position: absolute;
+      /* 2026-12-07 claude - NEW: drawing now ends ~45px from the right edge (was ~5px) */
+      right: 0;
+      /* 2026-12-07 claude - OLD: */
+      /* right: -40px; */
+      top: 50%;
+      transform: translateY(-50%);
+      width: 360px;
+      height: 360px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      letter-spacing: -0.02em;
+    }
+    /* 2026-12-07 claude - NEW: same weight as the rest of the H1, distinct colour */
+    h1 .at { color: var(--accent-3); }
+    /* 2026-12-07 claude - OLD:
+    h1 .at { opacity: 0.75; font-weight: 400; }
+    */
+    .tagline { margin: 0; font-size: 1.1rem; opacity: 0.92; max-width: 32rem; }
+
+    main { padding: 5rem 0 2rem; }
+    h2 {
+      display: inline-block;
+      margin: 0 0 1.5rem;
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    ul.projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+    ul.projects li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-1);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(109, 40, 217, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    ul.projects li:hover {
+      transform: translateY(-2px);
+      border-left-color: var(--accent-2);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05), 0 10px 28px rgba(219, 39, 119, 0.14);
+    }
+    ul.projects .icon {
+      flex: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.12), rgba(245, 158, 11, 0.16));
+    }
+    ul.projects a {
+      display: inline-block;
+      margin-bottom: 0.35rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--link);
+      text-decoration: none;
+    }
+    ul.projects a:hover { text-decoration: underline; }
+    ul.projects span { color: var(--muted); }
+
+    footer {
+      margin-top: 4.5rem;
+      padding: 2rem 0 4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer a {
+      color: var(--link);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>jj5@github</h1>
-    <p class="tagline">Welcome to my webthings hosted by GitHub Pages.</p>
+  <header class="hero">
+    <!-- 2026-12-07 claude - NEW: decorative construction from Euclid I.1 (equilateral triangle from two circles) -->
+    <!-- 2026-12-07 claude - NEW: viewBox shifted down 15 so the drawing (y 65..165) is vertically centred -->
+    <svg class="geometry" viewBox="0 15 200 200" aria-hidden="true"
+         fill="none" stroke="#fff" stroke-width="1.5">
+      <circle cx="75" cy="115" r="50"/>
+      <circle cx="125" cy="115" r="50"/>
+      <polygon points="75,115 125,115 100,71.7" stroke-width="2.5"/>
+      <line x1="25" y1="115" x2="175" y2="115" stroke-dasharray="3 4"/>
+      <circle cx="75" cy="115" r="3" fill="#fff"/>
+      <circle cx="125" cy="115" r="3" fill="#fff"/>
+      <circle cx="100" cy="71.7" r="3" fill="#fff"/>
+    </svg>
+    <div class="wrap">
+      <h1>jj5<span class="at">@</span>github</h1>
+      <p class="tagline">Welcome to my webthings hosted by GitHub Pages.</p>
+    </div>
   </header>
 
-  <main>
+  <main class="wrap">
     <h2>Projects</h2>
     <ul class="projects">
       <li>
-        <a href="/euclid-elements/">Euclid's Elements</a><br>
-        <span>My contribution to Euclid's Elements. In this project I ported old Java applets to modern web technologies.</span>
+        <div class="icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke-width="2">
+            <circle cx="12" cy="18" r="9" stroke="#6d28d9"/>
+            <circle cx="20" cy="18" r="9" stroke="#db2777"/>
+            <polygon points="12,18 20,18 16,11.1" stroke="#f59e0b" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <a href="/euclid-elements/">Euclid's Elements</a><br>
+          <span>My contribution to Euclid's Elements. In this project I ported old Java applets to modern web
+            technologies.</span>
+        </div>
       </li>
     </ul>
   </main>
 
-  <footer>
-    <a href="https://github.com/jj5">github.com/jj5</a>
+  <footer class="wrap">
+    <a href="https://github.com/jj5">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+          0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+          1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+          0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09
+          2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65
+          3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+      github.com/jj5
+    </a>
   </footer>
 </body>
 </html>
